@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<meta name="color-scheme" content="dark">
+<title>Beginner Handstand Program — Mostafa Shelpaya</title>
+<link rel="stylesheet" href="./main.css">
+<script>
+/* Standalone host: the same compiled app, with the page's own storage so
+   progress and choices still save on this address. */
+(function () {
+  var PREFIX = 'file:';
+  function read(key) {
+    try {
+      var raw = window.localStorage.getItem(PREFIX + key);
+      return raw === null ? { status: 'saved', value: null } : { status: 'saved', value: raw };
+    } catch (e) { return { status: 'unavailable' }; }
+  }
+  function write(key, value) {
+    try {
+      if (typeof value !== 'string') return { status: 'invalid' };
+      window.localStorage.setItem(PREFIX + key, value);
+      return { status: 'saved' };
+    } catch (e) { return { status: 'unavailable' }; }
+  }
+  function request(method, params) {
+    var p = params || {};
+    if (method === 'local.read') return Promise.resolve(read(String(p.key)));
+    if (method === 'local.write') return Promise.resolve(write(String(p.key), p.value));
+    return Promise.resolve({ status: 'unavailable' });
+  }
+  function setRoute(path) {
+    if (typeof path !== 'string' || path.charAt(0) !== '/' || path.slice(0, 2) === '//' || path.length > 2048) return;
+    if (window.location.hash.slice(1) === path) return;
+    window.history.replaceState(null, '', '#' + path);
+  }
+  window.instinctFile = {
+    initialRoute: decodeURIComponent(window.location.hash.slice(1) || '/'),
+    route: setRoute,
+    asset: function (value) { return new URL(value, window.location.href).href; },
+    request: request,
+    live: { subscribe: function () { return function () {}; }, hold: function () {}, reveal: function () {} }
+  };
+})();
+</script>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="padding:24px;font-family:system-ui,sans-serif;color:#f1f4f3">This page needs JavaScript.</p></noscript>
+<script src="./main.js"></script>
+</body>
+</html>
