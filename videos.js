@@ -7,8 +7,8 @@
   var VIDEOS = {
     /* wrist prep — Tom Merrick, Strong Wrist Routine */
     'S89dl42KlE0': { v: 'S89dl42KlE0', t: 0, en: 'Wrist prep', ar: 'تسخين الرسغ' },
-    /* come down — Charlie Follows, how to fall out of a handstand safely */
-    'R4rtp-xPbDY': { v: 'ypinPBOUHrY', t: 0, en: 'Come down', ar: 'النزول بأمان' },
+    /* come down — Paul Twyman, how to fall or bail from a handstand safely */
+    'R4rtp-xPbDY': { v: 'KE1z_SKTJyo', t: 0, en: 'Come down', ar: 'النزول بأمان' },
     /* wall walk — Andrew Alinda, wall walk tutorial */
     '9TKfShDYax4': { v: '9TKfShDYax4', t: 0, en: 'Wall walk', ar: 'مشي على الحيطة' },
     /* chest to wall — Andrew Alinda, chest to wall drills */
@@ -63,6 +63,7 @@
     o.setAttribute('aria-label', info.en + ' — video');
     o.dataset.prevOverflow = prevOverflow;
 
+    var frameClass = info.vert ? 'dv-frame dv-vert' : 'dv-frame';
     var src = 'https://www.youtube-nocookie.com/embed/' + info.v +
       '?autoplay=1&rel=0&modestbranding=1&playsinline=1' +
       (info.t ? '&start=' + info.t : '');
@@ -77,7 +78,7 @@
             '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
           '</button>' +
         '</div>' +
-        '<div class="dv-frame"><iframe src="' + src + '" title="' + info.en +
+        '<div class="' + frameClass + '"><iframe src="' + src + '" title="' + info.en +
           '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
           'allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe></div>' +
         '<div class="dv-foot">' +
@@ -127,6 +128,7 @@
     '.drill-video .dv-close{background:none;border:0;color:#f4f7f6;padding:6px;border-radius:8px;cursor:pointer;line-height:0}',
     '.drill-video .dv-close:hover{background:rgba(244,247,246,.08)}',
     '.drill-video .dv-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}',
+    '.drill-video .dv-frame.dv-vert{aspect-ratio:9/16;max-width:420px;margin:0 auto;background:#000}',
     '.drill-video .dv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}',
     '.drill-video .dv-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px}',
     '.drill-video .dv-foot a{color:#12b981;font-size:13px;text-decoration:none}',
